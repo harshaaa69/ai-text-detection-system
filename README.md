@@ -39,6 +39,7 @@ This project is designed as an academic-level web application using React, FastA
 
 ## Project Structure
 
+```text
 AI-TEXT-DETECTION-SYSTEM/
 │
 ├── backend/
@@ -66,6 +67,7 @@ AI-TEXT-DETECTION-SYSTEM/
 │
 ├── .gitignore
 └── README.md
+```
 
 ## How the System Works
 
@@ -81,7 +83,7 @@ AI-TEXT-DETECTION-SYSTEM/
 
 This system is a probability-based AI text detection tool.
 
-AI text detection cannot be 100% accurate. Human-written formal text may sometimes look AI-generated and AI-generated text may sometimes look human-written.
+AI text detection cannot be 100% accurate. Human-written formal text may sometimes look AI-generated, and AI-generated text may sometimes look human-written.
 
 So, the result should be treated as an estimated writing-pattern analysis, not as final proof.
 
@@ -89,38 +91,50 @@ So, the result should be treated as an estimated writing-pattern analysis, not a
 
 ### Home Endpoint
 
+```text
 GET /
+```
 
 Used to check whether the backend is running.
 
 ### Detect Text
 
+```text
 POST /detect
+```
 
 Request body:
 
+```json
 {
   "text": "Enter your text here"
 }
+```
 
 Response:
 
+```json
 {
   "ai_probability": 62.0,
   "result_label": "Possibly AI-Written",
   "suspicious_sentences": [],
-  "explanation": "The text shows some structured, polished or formal writing patterns commonly found in AI-generated content."
+  "explanation": "The text shows some structured, polished, or formal writing patterns commonly found in AI-generated content."
 }
+```
 
 ### View Detection History
 
+```text
 GET /history
+```
 
 Returns previously analyzed text records from SQLite database.
 
 ### Clear Detection History
 
+```text
 DELETE /history/clear
+```
 
 Deletes all saved records from SQLite database.
 
@@ -128,71 +142,95 @@ Deletes all saved records from SQLite database.
 
 ### 1. Clone the Repository
 
+```bash
 git clone <repository-url>
 cd ai-text-detection-system
+```
 
 ### 2. Run Backend
 
+```bash
 cd backend
 python3 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
 uvicorn app.main:app --reload
+```
 
 Backend will run at:
 
+```text
 http://127.0.0.1:8000
+```
 
 FastAPI docs will be available at:
 
+```text
 http://127.0.0.1:8000/docs
+```
 
 ### 3. Run Frontend
 
 Open a new terminal from the project root folder.
 
+```bash
 cd frontend
 npm install
 npm run dev
+```
 
 Frontend will run at:
 
+```text
 http://localhost:5173
+```
 
 ## How to Run on Windows
 
 ### 1. Clone the Repository
 
+```bash
 git clone <repository-url>
 cd ai-text-detection-system
+```
 
 ### 2. Run Backend
 
+```bash
 cd backend
 python -m venv .venv
 .venv\Scripts\activate
 pip install -r requirements.txt
 uvicorn app.main:app --reload
+```
 
 Backend will run at:
 
+```text
 http://127.0.0.1:8000
+```
 
 FastAPI docs will be available at:
 
+```text
 http://127.0.0.1:8000/docs
+```
 
 ### 3. Run Frontend
 
 Open a new terminal from the project root folder.
 
+```bash
 cd frontend
 npm install
 npm run dev
+```
 
 Frontend will run at:
 
+```text
 http://localhost:5173
+```
 
 ## SQLite Database
 
@@ -200,7 +238,9 @@ This project uses SQLite for storing detection history.
 
 Database file:
 
+```text
 backend/ai_text_detection.db
+```
 
 This database file is included in the project so that the project can run with an existing database structure.
 
@@ -210,19 +250,27 @@ If the database file is deleted, it will be created again automatically when the
 
 ### Human-Written Style Text
 
+```text
 Today I tried to explain this topic in my own words. I may not use very perfect sentences, but my main idea is simple. Students should first understand the basic concept and then slowly practice it with small examples. From my side, this method works better because it gives confidence before moving to difficult tasks.
+```
 
 Expected output:
 
+```text
 Mostly Human-Written
+```
 
 ### AI-Written Style Text
 
+```text
 Artificial intelligence is transforming the way individuals learn, work, and communicate in today's digital world. It plays a crucial role in enhancing productivity, improving decision-making, and creating seamless digital experiences. Furthermore, AI-powered systems provide comprehensive solutions that help organizations optimize operations efficiently and achieve significant growth.
+```
 
 Expected output:
 
+```text
 Likely AI-Written
+```
 
 ## Common Issues and Fixes
 
@@ -230,40 +278,52 @@ Likely AI-Written
 
 Make sure backend is started using:
 
+```bash
 uvicorn app.main:app --reload
+```
 
 ### Frontend cannot connect to backend
 
 Make sure backend is running at:
 
+```text
 http://127.0.0.1:8000
+```
 
 ### npm run dev not working
 
 Run:
 
+```bash
 npm install
 npm run dev
+```
 
 ### Python packages missing
 
 Run:
 
+```bash
 pip install -r requirements.txt
+```
 
 ## GitHub Notes
 
 The following files and folders should not be pushed to GitHub:
 
+```text
 backend/.venv
 frontend/node_modules
 frontend/dist
 __pycache__
 .DS_Store
+```
 
 The SQLite database file can be pushed because this project intentionally keeps:
 
+```text
 backend/ai_text_detection.db
+```
 
 ## Final Project Status
 
